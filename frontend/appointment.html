@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointment - Sunshine Multi-Speciality Center</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<script>
+    const dateInput = document.getElementById("date");
+
+    if (dateInput) {
+        const today = new Date();
+        const year = today.getFullYear();
+        const month = String(today.getMonth() + 1).padStart(2, "0");
+        const day = String(today.getDate()).padStart(2, "0");
+
+        dateInput.min = `${year}-${month}-${day}`;
+    }
+</script>
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <div class="logo">Sunshine Multi-Speciality Center</div>
+
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="doctors.html">Doctors</a></li>
+                 <li><a href="departments.html">Departments</a></li>
+                    <li><a href="services.html">Services</a></li>
+            <li><a href="appointment.html">Appointment</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="page-header">
+    <h1>Book Appointment</h1>
+    <p>Schedule your visit with our doctors</p>
+</section>
+
+<section class="section">
+
+    <form class="appointment-form" id="appointmentForm">
+
+       <label>Full Name</label>
+<input
+    type="text"
+    id="name"
+    name="name"
+    placeholder="Enter your full name"
+    required>
+        <label>Email</label>
+        <input type="email" name="email" required>
+
+      <label>Phone Number</label>
+<input
+    type="tel"
+    id="phone"
+    name="phone"
+    placeholder="Enter 10-digit mobile number"
+    maxlength="10"
+    inputmode="numeric"
+    required>
+
+        <label>Select Department</label>
+        <select name="department" required>
+            <option value="">Select Department</option>
+            <option>Cardiology</option>
+            <option>General Surgery</option>
+            <option>Dermatology & Hair</option>
+            <option>Eye Care</option>
+            <option>Urology</option>
+        </select>
+
+       <label for="date">Appointment Date</label>
+
+<input
+    type="date"
+    id="date"
+    name="date"
+    min="2026-11-01"
+    required
+    onkeydown="return false"
+    onpaste="return false"
+> 
+        <label>Message</label>
+        <textarea name="message" rows="5"></textarea>
+
+        <button type="submit" class="btn">Book Appointment</button>
+
+    </form>
+
+</section>
+
+<footer>
+    <p>© 2026 Sunshine Multi-Speciality Center</p>
+</footer>
+
+<script src="js/main.js"></script>
+
+</body>
+</html>

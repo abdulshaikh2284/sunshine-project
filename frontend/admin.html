@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Sunshine Hospital</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f6fb;
+            color: #243247;
+        }
+
+        .sidebar {
+            width: 240px;
+            height: 100vh;
+            background: #123b63;
+            color: white;
+            padding: 25px 15px;
+            position: fixed;
+            top: 0;
+            left: 0;
+        }
+
+        .sidebar h2 {
+            font-size: 21px;
+            margin-bottom: 35px;
+            line-height: 1.5;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 14px 12px;
+            margin: 7px 0;
+            border-radius: 7px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #23679a;
+        }
+
+        .main {
+            margin-left: 240px;
+            padding: 30px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .topbar h1 {
+            font-size: 27px;
+        }
+
+        .topbar p {
+            color: #68778b;
+            margin-top: 7px;
+        }
+
+        .badge {
+            background: #d9f7e8;
+            color: #147a4a;
+            padding: 10px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px #152b4610;
+            border-left: 4px solid #168bba;
+        }
+
+        .card h3 {
+            color: #68778b;
+            font-size: 15px;
+            font-weight: normal;
+        }
+
+        .card .number {
+            font-size: 32px;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        .section {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 3px 15px #152b4610;
+            overflow-x: auto;
+        }
+
+        .section h2 {
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 450px;
+        }
+
+        th, td {
+            padding: 14px 12px;
+            border-bottom: 1px solid #e8edf3;
+            text-align: left;
+        }
+
+        th {
+            color: #607087;
+            background: #f1f4fa;
+            font-size: 15px;
+        }
+
+        td {
+            font-size: 15px;
+        }
+
+        .message {
+            margin-top: 15px;
+            color: #68778b;
+            font-size: 14px;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 25px;
+            color: #176eaa;
+            text-decoration: none;
+        }
+
+        @media (max-width: 850px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+
+            .sidebar h2 {
+                margin-bottom: 15px;
+            }
+
+            .sidebar a {
+                display: inline-block;
+                padding: 10px;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <h2>☀️ Sunshine Hospital</h2>
+
+        <a href="admin.html" class="active">📊 Dashboard</a>
+        <a href="doctors.html">👨‍⚕️ Doctors</a>
+        <a href="departments.html">🏥 Departments</a>
+        <a href="appointment.html">📅 Book Appointment</a>
+        <a href="index.html">🌐 View Website</a>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h1>Admin Dashboard</h1>
+                <p>Sunshine Multi-Speciality Center</p>
+            </div>
+
+            <span class="badge">● Dashboard</span>
+        </header>
+
+        <!-- Dashboard Cards -->
+        <section class="cards">
+
+            <div class="card">
+                <h3>👨‍⚕️ Total Doctors</h3>
+                <div class="number" id="doctorCount">Loading...</div>
+            </div>
+
+            <div class="card">
+                <h3>📅 Total Appointments</h3>
+                <div class="number" id="appointmentCount">Loading...</div>
+            </div>
+
+            <div class="card">
+                <h3>🏥 Total Departments</h3>
+                <div class="number" id="departmentCount">6</div>
+            </div>
+
+        </section>
+
+        <!-- Recent Appointments -->
+        <section class="section">
+
+            <h2>📋 Recent Appointments</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Patient Name</th>
+                        <th>Department</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+
+                <tbody id="appointmentsTable">
+                    <tr>
+                        <td colspan="3">Loading appointments...</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p class="message" id="dashboardMessage">
+                Connecting to hospital database...
+            </p>
+
+        </section>
+
+        <a href="index.html" class="back">
+            ← Back to Website
+        </a>
+
+    </main>
+
+    <script>
+
+        async function loadDashboard() {
+
+            // Fetch Total Doctors
+            try {
+
+                const doctorResponse = await fetch(
+                    "http://localhost:3000/api/doctors"
+                );
+
+                if (!doctorResponse.ok) {
+                    throw new Error("Doctors API error");
+                }
+
+                const doctors = await doctorResponse.json();
+
+                document.getElementById("doctorCount").textContent =
+                    doctors.length;
+
+            } catch (error) {
+
+                document.getElementById("doctorCount").textContent = "—";
+
+            }
+
+
+            // Fetch Total Appointments
+            try {
+
+                const appointmentResponse = await fetch(
+                    "http://localhost:3000/api/appointments"
+                );
+
+                if (!appointmentResponse.ok) {
+                    throw new Error("Appointments API error");
+                }
+
+                const appointments = await appointmentResponse.json();
+
+                document.getElementById("appointmentCount").textContent =
+                    appointments.length;
+
+                const table = document.getElementById("appointmentsTable");
+
+                table.innerHTML = "";
+
+                if (appointments.length === 0) {
+
+                    table.innerHTML =
+                        '<tr><td colspan="3">No appointments found.</td></tr>';
+
+                } else {
+
+                    appointments.slice(0, 5).forEach(function (item) {
+
+                        const row = document.createElement("tr");
+
+                        const values = [
+                            item.name || "N/A",
+                            item.department || "N/A",
+                            item.date || "N/A"
+                        ];
+
+                        values.forEach(function (value) {
+
+                            const cell = document.createElement("td");
+
+                            cell.textContent = value;
+
+                            row.appendChild(cell);
+
+                        });
+
+                        table.appendChild(row);
+
+                    });
+
+                }
+
+                document.getElementById("dashboardMessage").textContent =
+                    "Dashboard data loaded successfully.";
+
+            } catch (error) {
+
+                document.getElementById("appointmentCount").textContent = "—";
+
+                document.getElementById("appointmentsTable").innerHTML =
+                    '<tr><td colspan="3">Appointments API unavailable.</td></tr>';
+
+                document.getElementById("dashboardMessage").textContent =
+                    "Please check your hospital database connection.";
+
+            }
+
+        }
+
+        loadDashboard();
+
+    </script>
+
+</body>
+</html>
